@@ -1,7 +1,7 @@
 import pytest
 import torch
-from torch_structure.geometry import mirror, rotate, scale, skew, translate
 
+from torch_structure.geometry import mirror, rotate, scale, skew, translate
 
 PRECISIONS = [torch.float32, torch.float64]
 SKEW_FACTORS = ["x_per_y", "x_per_z", "y_per_x", "y_per_z", "z_per_x", "z_per_y"]
