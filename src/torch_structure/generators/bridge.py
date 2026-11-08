@@ -9,7 +9,7 @@ import torch_geometric
 from torch_geometric.data import Data
 import torch
 
-from torch_structure.generators import Structure
+from torch_structure.generators.structure import Structure
 
 
 class Bridge(Structure):
