@@ -8,7 +8,7 @@ class LogicLoss(torch.nn.Module):
     """Theory-informed loss function for determining topology diagram validity"""
 
     def __init__(self, search_depth, device, reduction="mean"):
-        super(LogicLoss, self).__init__()
+        super().__init__()
         self.search_depth = search_depth
         self.device = device
         self.local = LocalLogicLoss(reduction=reduction)
