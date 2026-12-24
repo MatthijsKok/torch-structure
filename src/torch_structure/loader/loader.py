@@ -1,4 +1,4 @@
-from typing import List, Optional, Sequence, Union
+from collections.abc import Sequence
 
 import torch
 from torch_geometric.data import Batch
@@ -11,15 +11,15 @@ class Collater:
 
     def __init__(
         self,
-        dataset: Union[Dataset, Sequence[StructData]],
-        follow_batch: Optional[List[str]] = None,
-        exclude_keys: Optional[List[str]] = None,
+        dataset: Dataset | Sequence[StructData],
+        follow_batch: list[str] | None = None,
+        exclude_keys: list[str] | None = None,
     ):
         self.dataset = dataset
         self.follow_batch = follow_batch
         self.exclude_keys = exclude_keys
 
-    def __call__(self, batch: List[StructData]) -> StructData:
+    def __call__(self, batch: list[StructData]) -> StructData:
         # StructData subclasses pyg Data, so the batch keeps all StructData methods
         return Batch.from_data_list(
             batch, follow_batch=self.follow_batch, exclude_keys=self.exclude_keys
@@ -48,11 +48,11 @@ class DataLoader(torch.utils.data.DataLoader):
     # :class:`~torch_geometric.data.StructHeteroData`.
     def __init__(
         self,
-        dataset: Union[Dataset, Sequence[StructData]],
+        dataset: Dataset | Sequence[StructData],
         batch_size: int = 1,
         shuffle: bool = False,
-        follow_batch: Optional[List[str]] = None,
-        exclude_keys: Optional[List[str]] = None,
+        follow_batch: list[str] | None = None,
+        exclude_keys: list[str] | None = None,
         **kwargs,
     ):
         # Remove for PyTorch Lightning:

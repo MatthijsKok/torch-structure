@@ -7,7 +7,7 @@ class ResidualForceLoss(torch.nn.Module):  # only works for undirected graphs!
     """Penalizes non-zero residual force at unsupported nodes, i.e. equilibrium violation."""
 
     def __init__(self, reduction="mean"):
-        super(ResidualForceLoss, self).__init__()
+        super().__init__()
         self.residual_force = ResidualForce()
         self.mse = torch.nn.MSELoss(reduction=reduction)
 
