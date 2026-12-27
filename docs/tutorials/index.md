@@ -2,7 +2,7 @@
 
 This page provides an overview of tutorials that serve as an introduction to various features of
 TorchStructure. For a more exhaustive documentation of its functionality, refer to the
-[API Reference](../reference/index.md).
+[API Reference](../reference/).
 
 !!! tip "Examples"
     More complete scripts, including form-finding, analysis and optimization, are in the

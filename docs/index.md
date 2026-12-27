@@ -14,6 +14,6 @@ TorchStructure is a python package for graph-based autodifferentiable structural
 
 -   :material-school-outline: **[Tutorials](tutorials/index.md)**
 
--   :material-book-open-variant: **[API Reference](reference/index.md)**
+-   :material-book-open-variant: **[API Reference](reference/)**
 
 </div>
